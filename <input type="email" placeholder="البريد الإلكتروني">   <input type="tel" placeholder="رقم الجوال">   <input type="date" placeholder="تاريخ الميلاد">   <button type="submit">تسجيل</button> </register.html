@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لقطة عامة - إنشاء حساب</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  background: #222;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #b8df86;
+}
+
+p {
+  text-align: center;
+  color: #bbb;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #333;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #b8df86;
+  color: #111;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#message {
+  text-align: center;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>لقطة عامة 📸</h1>
+<p>أنشئ حسابك وشارك أجمل لحظاتك</p>
+
+<form id="registerForm">
+
+<input type="text"
+placeholder="الاسم الكامل"
+required>
+
+<input type="email"
+placeholder="البريد الإلكتروني"
+required>
+
+<input type="tel"
+placeholder="رقم الجوال"
+required>
+
+<label>تاريخ الميلاد</label>
+<input type="date" required>
+
+<input type="password"
+id="password"
+placeholder="كلمة المرور"
+required minlength="8">
+
+<input type="password"
+id="confirmPassword"
+placeholder="تأكيد كلمة المرور"
+required>
+
+<button type="submit">إنشاء حساب</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const password =
+    document.getElementById("password").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  const message =
+    document.getElementById("message");
+
+  if (password !== confirmPassword) {
+    message.textContent = "كلمتا المرور غير متطابقتين";
+    message.style.color = "red";
+    return;
+  }
+
+  message.textContent =
+    "تم التحقق من البيانات. التسجيل الفعلي يحتاج ربط الحساب بالخادم.";
+  message.style.color = "#b8df86";
+
+});
+</script>
+
+</body>
+</html>
