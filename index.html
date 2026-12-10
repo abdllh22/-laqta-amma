@@ -126,3 +126,244 @@ await track.applyConstraints({advanced:[{torch:flash}]});
 </script>
 </body>
 </html>
+<input type="file" accept="image/*">
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لقطة عامة - إضافات الصورة</title>
+<style>
+body {
+  margin: 0;
+  background: #111;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+}
+button, select, input {
+  padding: 12px;
+  margin: 6px;
+  border-radius: 10px;
+  border: 0;
+}
+button {
+  background: #a5d66d;
+  font-weight: bold;
+}
+#preview {
+  position: relative;
+  margin: 15px auto;
+  max-width: 500px;
+  display: none;
+}
+#photo {
+  width: 100%;
+  border-radius: 12px;
+}
+#stamp {
+  position: absolute;
+  color: white;
+  background: #0008;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: right;
+}
+.top { top: 10px; }
+.bottom { bottom: 10px; }
+.left { left: 10px; }
+.right { right: 10px; }
+#panel {
+  background: #292929;
+  padding: 15px;
+  border-radius: 15px;
+  margin-top: 15px;
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<h2>📸 لقطة عامة</h2>
+
+<input type="file" id="upload" accept="image/*">
+
+<div id="preview">
+  <img id="photo">
+  <div id="stamp"></div>
+</div>
+
+<button onclick="openPanel()">إضافات الصورة ⚙️</button>
+
+<div id="panel">
+<h3>اختر الإضافات</h3>
+
+<label><input type="checkbox" id="clock"> الساعة</label><br>
+<label><input type="checkbox" id="date"> التاريخ الميلادي</label><br>
+<label><input type="checkbox" id="hijri"> التاريخ الهجري</label><br>
+<label><input type="checkbox" id="weather"> درجة الحرارة</label><br>
+<label><input type="checkbox" id="location"> الموقع</label><br>
+
+<hr>
+
+<h3>تنسيق الكتابة</h3>
+
+<select id="language">
+<option value="ar">العربية</option>
+<option value="en">English</option>
+</select>
+
+<select id="format">
+<option value="24">24 ساعة</option>
+<option value="12">12 ساعة</option>
+</select>
+
+<h3>مكان الإضافات</h3>
+
+<select id="position">
+<option value="top right">أعلى اليمين</option>
+<option value="top left">أعلى اليسار</option>
+<option value="bottom right">أسفل اليمين</option>
+<option value="bottom left">أسفل اليسار</option>
+</select>
+
+<button onclick="applyStamp()">تطبيق على الصورة</button>
+</div>
+
+<button onclick="saveImage()">حفظ الصورة</button>
+
+<script>
+const upload = document.getElementById("upload");
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+const stamp = document.getElementById("stamp");
+
+let imageUrl = "";
+
+upload.onchange = function() {
+  const file = this.files[0];
+  if (!file) return;
+  imageUrl = URL.createObjectURL(file);
+  photo.src = imageUrl;
+  preview.style.display = "block";
+  document.getElementById("panel").style.display = "block";
+};
+
+function openPanel() {
+  document.getElementById("panel").style.display = "block";
+}
+
+async function applyStamp() {
+  const lang = document.getElementById("language").value;
+  const format = document.getElementById("format").value;
+  const parts = [];
+
+  const now = new Date();
+
+  if (document.getElementById("clock").checked) {
+    parts.push(now.toLocaleTimeString(
+      lang === "ar" ? "ar-SA" : "en-US",
+      {hour: "2-digit", minute: "2-digit",
+       hour12: format === "12"}
+    ));
+  }
+
+  if (document.getElementById("date").checked) {
+    parts.push(now.toLocaleDateString(
+      lang === "ar" ? "ar-SA" : "en-US"
+    ));
+  }
+
+  if (document.getElementById("hijri").checked) {
+    parts.push(new Intl.DateTimeFormat(
+      lang === "ar" ? "ar-SA-u-ca-islamic-umalqura"
+      : "en-US-u-ca-islamic-umalqura"
+    ).format(now));
+  }
+
+  if (document.getElementById("location").checked) {
+    parts.push("الموقع: جارٍ تحديده...");
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(pos => {
+        parts[parts.length - 1] =
+          `الموقع: ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
+        stamp.textContent = parts.join("\n");
+      });
+    }
+  }
+
+  if (document.getElementById("weather").checked) {
+    parts.push("درجة الحرارة: تحتاج ربط خدمة الطقس");
+  }
+
+  stamp.textContent = parts.join("\n");
+
+  const position = document.getElementById("position").value;
+  stamp.className = position.split(" ").join(" ");
+}
+
+async function saveImage() {
+  if (!photo.src) return alert("اختر صورة أولاً");
+
+  const canvas = document.createElement("canvas");
+  canvas.width = photo.naturalWidth;
+  canvas.height = photo.naturalHeight;
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(photo, 0, 0);
+
+  const rect = preview.getBoundingClientRect();
+  const ratio = canvas.width / rect.width;
+  const box = stamp.getBoundingClientRect();
+
+  ctx.font = `${15 * ratio}px Arial`;
+  ctx.textAlign = "right";
+  ctx.direction = "rtl";
+  ctx.fillStyle = "white";
+
+  const lines = stamp.textContent.split("\n");
+  const x = (box.left - rect.left) * ratio;
+  const y = (box.top - rect.top) * ratio;
+
+  const width = (box.width * ratio) + 20 * ratio;
+  const height = (box.height * ratio) + 20 * ratio;
+
+  ctx.fillStyle = "#0008";
+  ctx.fillRect(x, y, width, height);
+  ctx.fillStyle = "white";
+
+  lines.forEach((line, i) => {
+    ctx.fillText(
+      line,
+      x + width - 10 * ratio,
+      y + (i + 1) * 20 * ratio
+    );
+  });
+
+  const link = document.createElement("a");
+  link.download = "laqtah-ammah.jpg";
+  link.href = canvas.toDataURL("image/jpeg", 0.95);
+  link.click();
+}
+</script>
+
+</body>
+</html>
+
+<button>ابدأ الدردشة</button>
+<section>
+  <h2>متابعون</h2>
+  <p>عدد المتابعين: 0</p>
+  <button>إدارة المتابعين</button>
+</section>
+<form>
+  <input type="email" placeholder="البريد الإلكتروني">
+  <input type="tel" placeholder="رقم الجوال">
+  <input type="date" placeholder="تاريخ الميلاد">
+  <button type="submit">تسجيل</button>
+</form>
+<input type="password" placeholder="كلمة المرور">
+<input type="password" placeholder="تأكيد كلمة المرور">
