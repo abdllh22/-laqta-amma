@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لقطة عامة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;color:#c18aff;font-size:27px;font-weight:bold}
+main{max-width:500px;margin:auto;padding:16px}
+.card{background:#191820;border:1px solid #393044;border-radius:18px;padding:16px;margin-bottom:18px}
+h2{color:#c18aff}
+button{background:#8d42d6;color:white;border:0;border-radius:12px;padding:13px 18px;font-size:16px;margin:5px;cursor:pointer}
+video,canvas{width:100%;border-radius:14px;background:#222}
+nav{position:fixed;bottom:0;left:0;right:0;background:#17151d;display:flex;justify-content:space-around;padding:14px}
+nav button{font-size:14px;margin:0;padding:10px}
+input{max-width:100%}
+</style>
+</head>
+<body>
+<header>📸 لقطة عامة</header>
+<main>
+<section class="card">
+<h2>أهلًا بك في لقطة عامة</h2>
+<p>شارك أجمل لحظاتك مع الأصدقاء.</p>
+<button onclick="showCamera()">افتح الكاميرا</button>
+</section>
+
+<section class="card" id="camera">
+<h2>الكاميرا</h2>
+<video id="video" autoplay playsinline></video>
+<div>
+<button onclick="takePhoto()">التقاط صورة</button>
+<button onclick="switchCamera()">تبديل الكاميرا</button>
+<button onclick="toggleFlash()">الفلاش</button>
+</div>
+<div>
+<label>الفلاتر</label>
+<select id="filter" onchange="changeFilter()">
+<option value="none">طبيعي</option>
+<option value="contrast(1.2) saturate(1.2)">نقي</option>
+<option value="sepia(0.25)">دافئ</option>
+<option value="hue-rotate(20deg)">بارد</option>
+</select>
+</div>
+<canvas id="canvas" hidden></canvas>
+<button onclick="downloadPhoto()">حفظ الصورة</button>
+</section>
+
+<section class="card">
+<h2>منشور جديد</h2>
+<input type="file" accept="image/*,video/*" id="upload">
+<p>اختر صورة أو مقطعًا من جهازك.</p>
+</section>
+</main>
+
+<nav>
+<button onclick="window.scrollTo(0,0)">الرئيسية</button>
+<button onclick="document.getElementById('upload').click()">منشور جديد</button>
+<button onclick="showCamera()">الكاميرا</button>
+</nav>
+
+<script>
+let stream=null;
+let facing="environment";
+let flash=false;
+
+async function showCamera(){
+try{
+if(stream) stream.getTracks().forEach(t=>t.stop());
+stream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:facing},audio:false
+});
+document.getElementById("video").srcObject=stream;
+document.getElementById("camera").scrollIntoView();
+}catch(e){
+alert("تعذر تشغيل الكاميرا. افتح التطبيق عبر اتصال آمن HTTPS.");
+}
+}
+
+async function switchCamera(){
+facing=facing==="environment"?"user":"environment";
+await showCamera();
+}
+
+function changeFilter(){
+document.getElementById("video").style.filter=
+document.getElementById("filter").value;
+}
+
+function takePhoto(){
+const v=document.getElementById("video");
+const c=document.getElementById("canvas");
+if(!v.videoWidth){alert("افتح الكاميرا أولاً");return;}
+c.width=v.videoWidth;
+c.height=v.videoHeight;
+const ctx=c.getContext("2d");
+ctx.filter=document.getElementById("filter").value;
+ctx.drawImage(v,0,0);
+ctx.filter="none";
+c.hidden=false;
+}
+
+function downloadPhoto(){
+const c=document.getElementById("canvas");
+if(!c.width){alert("التقط صورة أولاً");return;}
+const a=document.createElement("a");
+a.download="laqtah-amma.png";
+a.href=c.toDataURL("image/png");
+a.click();
+}
+
+async function toggleFlash(){
+if(!stream){alert("افتح الكاميرا أولاً");return;}
+const track=stream.getVideoTracks()[0];
+const capabilities=track.getCapabilities();
+if(!capabilities.torch){
+alert("الفلاش غير مدعوم في هذا الجهاز أو المتصفح.");
+return;
+}
+flash=!flash;
+await track.applyConstraints({advanced:[{torch:flash}]});
+}
+</script>
+</body>
+</html>
