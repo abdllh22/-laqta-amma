@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>لقطة عامة - صفحة البائع</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090a0f;color:white;
+  font-family:Arial,sans-serif
+}
+.app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{
+  height:65px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;
+  border-bottom:1px solid #292a33
+}
+.logo{font-size:21px;font-weight:bold;color:#b58bf4}
+.icon-btn{background:none;border:0;color:white;font-size:23px}
+.profile{padding:25px 18px 15px}
+.profile-row{display:flex;align-items:center;gap:17px}
+.avatar{
+  width:105px;height:105px;flex-shrink:0;
+  border-radius:50%;padding:3px;
+  background:linear-gradient(140deg,#b58bf4,#565b70)
+}
+.avatar-inner{
+  width:100%;height:100%;border-radius:50%;
+  background:#292331;display:flex;
+  align-items:center;justify-content:center;font-size:42px
+}
+.details{flex:1;min-width:0}
+.name{font-size:18px;font-weight:bold}
+.username{font-size:13px;color:#b58bf4;margin-top:7px}
+.stats{display:flex;justify-content:space-between;gap:5px;margin-top:17px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:18px}
+.stat span{font-size:12px;color:#aaa}
+.bio{margin-top:18px;font-size:14px;line-height:1.8}
+.location{color:#b58bf4;font-size:13px}
+.dashboard{
+  margin:10px 18px 16px;padding:17px;
+  background:#292c34;border-radius:14px
+}
+.dashboard-head{display:flex;justify-content:space-between;align-items:center}
+.dashboard h3{margin:0;font-size:17px}
+.period{font-size:11px;color:#c5a4f2}
+.total{font-size:30px;font-weight:bold;margin-top:13px}
+.subtext{font-size:12px;color:#aaa;margin-top:5px}
+.chart{
+  height:75px;display:flex;align-items:end;
+  justify-content:space-around;gap:8px;margin-top:20px
+}
+.bar{
+  flex:1;max-width:35px;background:#8054bb;
+  border-radius:5px 5px 0 0;min-height:5px
+}
+.chart-labels{
+  display:flex;justify-content:space-around;
+  color:#999;font-size:10px;margin-top:8px
+}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.metric{background:#1c1e25;padding:12px;border-radius:9px}
+.metric strong{display:block;font-size:19px;margin-top:6px}
+.metric span{font-size:12px;color:#aaa}
+.actions{display:flex;gap:8px;margin:15px 18px}
+.action{
+  flex:1;border:0;border-radius:9px;padding:13px 5px;
+  background:#292c34;color:white;font-weight:bold;
+  font-size:13px;text-align:center;text-decoration:none;
+  cursor:pointer
+}
+.primary{background:#7545b5}
+.green{background:#176b46}
+.tabs{
+  display:flex;justify-content:center;
+  border-top:1px solid #292c34;
+  border-bottom:1px solid #292c34;margin-top:20px
+}
+.tab{
+  padding:15px 45px;color:#b58bf4;
+  font-size:22px;border-bottom:3px solid #b58bf4
+}
+.section-title{padding:15px;color:#aaa;font-size:14px}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.reel{
+  aspect-ratio:3/4;position:relative;
+  background:linear-gradient(145deg,#40344f,#171820);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;cursor:pointer
+}
+.reel:nth-child(3n+2){background:linear-gradient(145deg,#303849,#171820)}
+.reel:nth-child(3n+3){background:linear-gradient(145deg,#49374d,#211b2c)}
+.play{font-size:32px}
+.views{
+  position:absolute;bottom:8px;right:8px;
+  background:#0009;padding:5px 7px;
+  border-radius:5px;font-size:11px
+}
+.ad-management{
+  margin:12px 18px;padding:15px;
+  background:#20222b;border-radius:12px
+}
+.ad-row{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:12px 0;
+  border-bottom:1px solid #383943;gap:10px
+}
+.ad-row:last-child{border:0}
+.ad-info{font-size:13px}
+.ad-info small{display:block;color:#aaa;margin-top:5px}
+.ad-actions{display:flex;gap:6px}
+.small-btn{
+  background:#343640;color:white;border:0;
+  padding:8px;border-radius:7px;font-size:11px
+}
+.empty{
+  grid-column:1/-1;padding:55px 15px;
+  text-align:center;color:#aaa
+}
+.hidden{display:none!important}
+.bottom{
+  position:fixed;bottom:0;left:0;right:0;
+  max-width:650px;margin:auto;background:#101116;
+  border-top:1px solid #292c34;
+  display:flex;justify-content:space-around;padding:14px
+}
+.bottom button{background:none;border:0;color:white;font-size:23px}
+button:active{opacity:.75}
+@media(max-width:370px){
+  .avatar{width:85px;height:85px}
+  .name{font-size:15px}
+  .stat strong{font-size:16px}
+  .action{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+  <button class="icon-btn" aria-label="البحث">⌕</button>
+  <div class="logo">لقطة عامة</div>
+  <button class="icon-btn" aria-label="القائمة">☰</button>
+</header>
+
+<main>
+
+<section class="profile">
+  <div class="profile-row">
+    <div class="avatar">
+      <div class="avatar-inner">👤</div>
+    </div>
+
+    <div class="details">
+      <div class="name" id="sellerName">عبدالله بن جزاع</div>
+      <div class="username" id="sellerUsername">@abdullah93</div>
+
+      <div class="stats">
+        <div class="stat">
+          <strong id="reelCount">3</strong>
+          <span>ريلز</span>
+        </div>
+        <div class="stat">
+          <strong>1,252</strong>
+          <span>متابعون</span>
+        </div>
+        <div class="stat">
+          <strong>404</strong>
+          <span>يتابع</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bio">
+    مرحباً بكم في متجري على لقطة عامة.
+    <div class="location">📍 المملكة العربية السعودية</div>
+  </div>
+</section>
+
+<!-- لوحة التحكم الخاصة بالبائع -->
+<section id="ownerPanel">
+
+  <div class="dashboard">
+    <div class="dashboard-head">
+      <h3>لوحة التحكم</h3>
+      <span class="period">آخر 30 يومًا</span>
+    </div>
+
+    <div class="subtext">إجمالي مشاهدات إعلاناتك</div>
+    <div class="total" id="totalViews">12,450</div>
+
+    <div class="chart" aria-label="رسم توضيحي للمشاهدات">
+      <div class="bar" style="height:35%"></div>
+      <div class="bar" style="height:55%"></div>
+      <div class="bar" style="height:42%"></div>
+      <div class="bar" style="height:75%"></div>
+      <div class="bar" style="height:60%"></div>
+      <div class="bar" style="height:95%"></div>
+    </div>
+
+    <div class="chart-labels">
+      <span>1–5</span><span>6–10</span><span>11–15</span>
+      <span>16–20</span><span>21–25</span><span>26–30</span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <span>مشاهدات الريلز</span>
+        <strong>8,200</strong>
+      </div>
+      <div class="metric">
+        <span>الرسائل المستلمة</span>
+        <strong>86</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="action" onclick="editProfile()">تعديل الملف الشخصي</button>
+    <button class="action" onclick="shareProfile()">مشاركة الملف</button>
+  </div>
+
+  <div class="ad-management">
+    <strong>إدارة إعلاناتك</strong>
+    <div id="adManagement"></div>
+  </div>
+
+</section>
+
+<!-- أزرار الزائر -->
+<section id="visitorPanel" class="actions hidden">
+  <button class="action primary" id="followBtn" onclick="toggleFollow()">متابعة</button>
+  <button class="action" onclick="openChat()">دردشة خاصة</button>
+  <a class="action" href="tel:+966500000000">اتصال</a>
+</section>
+
+<!-- الريلز فقط -->
+<div class="tabs">
+  <div class="tab" title="الريلز">▶</div>
+</div>
+
+<div class="section-title">ريلز وإعلانات البائع</div>
+
+<section class="reels" id="reels"></section>
+
+</main>
+
+<nav class="bottom">
+  <button aria-label="الرئيسية">⌂</button>
+  <button aria-label="الريلز">▶</button>
+  <button aria-label="إضافة إعلان">＋</button>
+  <button aria-label="البحث">⌕</button>
+  <button aria-label="حسابي">♙</button>
+</nav>
+
+</div>
+
+<script>
+
+// =================================
+// إعداد تجربة صفحة البائع والزائر
+// =================================
+
+// true = صاحب الحساب
+// false = زائر يشاهد حساب البائع
+// هذا الإعداد للتجربة فقط، وليس نظام حماية حقيقي
+
+const IS_OWNER = true;
+
+// بيانات تجريبية للبائع
+const seller = {
+  name: "عبدالله بن جزاع",
+  username: "@abdullah93"
+};
+
+// إعلانات تجريبية
+const ads = [
+  {id:1,title:"إعلان السيارة",views:5200},
+  {id:2,title:"إعلان العقار",views:4200},
+  {id:3,title:"إعلان آخر",views:3050}
+];
+
+// عرض بيانات البائع
+document.getElementById("sellerName").textContent = seller.name;
+document.getElementById("sellerUsername").textContent = seller.username;
+
+// إظهار اللوحة حسب نوع العرض
+document.getElementById("ownerPanel")
+  .classList.toggle("hidden",!IS_OWNER);
+
+document.getElementById("visitorPanel")
+  .classList.toggle("hidden",IS_OWNER);
+
+// بناء الريلز
+const reels = document.getElementById("reels");
+const management = document.getElementById("adManagement");
+
+document.getElementById("reelCount").textContent = ads.length;
+
+ads.forEach(ad => {
+
+  const reel = document.createElement("div");
+  reel.className = "reel";
+
+  reel.innerHTML = `
+    <span class="play">▶</span>
+    <span class="views">◉ ${ad.views.toLocaleString("en-US")}</span>
+  `;
+
+  reel.onclick = () => showAd(ad.id);
+  reels.appendChild(reel);
+
+  // قائمة الإدارة تظهر لصاحب الحساب فقط
+  if(IS_OWNER){
+    const row = document.createElement("div");
+    row.className = "ad-row";
+
+    row.innerHTML = `
+      <div class="ad-info">
+        ${ad.title}
+        <small>المشاهدات: ${ad.views.toLocaleString("en-US")}</small>
+      </div>
+      <div class="ad-actions">
+        <button class="small-btn" onclick="editAd(${ad.id})">تعديل</button>
+        <button class="small-btn" onclick="deleteAd(${ad.id})">حذف</button>
+      </div>
+    `;
+
+    management.appendChild(row);
+  }
+});
+
+// وظائف تجريبية
+function showAd(id){
+  alert("الإعلان رقم " + id + " - سيتم فتح الريل عند ربط الفيديوهات.");
+}
+
+function editProfile(){
+  alert("سيتم ربط تعديل الملف الشخصي بقاعدة البيانات.");
+}
+
+function shareProfile(){
+  if(navigator.share){
+    navigator.share({
+      title:"لقطة عامة",
+      url:location.href
+    });
+  }else{
+    alert("رابط البروفايل: " + location.href);
+  }
+}
+
+function toggleFollow(){
+  const btn = document.getElementById("followBtn");
+  btn.textContent =
+    btn.textContent === "متابعة" ? "تمت المتابعة ✓" : "متابعة";
+}
+
+function openChat(){
+  alert("ستفتح المحادثة الخاصة بعد برمجة نظام الرسائل.");
+}
+
+function editAd(id){
+  alert("تعديل الإعلان رقم " + id + " سيتم ربطه لاحقاً.");
+}
+
+function deleteAd(id){
+  if(confirm("هل تريد حذف الإعلان رقم " + id + "؟")){
+    alert("الحذف التجريبي فقط. لم يتم حذف إعلان من قاعدة البيانات.");
+  }
+}
+
+</script>
+</body>
+</html>
