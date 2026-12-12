@@ -1,404 +1,648 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08080b">
-<title>لقطة عامة - صفحة البائع</title>
+<meta name="theme-color" content="#0b0b0f">
+<title>لقطة عامة | ملف البائع</title>
 
 <style>
 :root {
-  --bg: #08080b;
-  --text: #ffffff;
-  --muted: #b8b3c1;
-  --purple: #a020f0;
-  --purple2: #d66cff;
+  --bg:#0b0b0f;
+  --panel:#15151c;
+  --border:#292934;
+  --text:#fff;
+  --muted:#9999a8;
+  --purple:#8b5cf6;
+  --purple2:#6d3de0;
 }
-
-* { box-sizing: border-box; }
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Tahoma, sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
 }
-
+button,input,textarea {font:inherit}
+button {cursor:pointer}
 .app {
-  max-width: 760px;
-  min-height: 100vh;
-  margin: auto;
+  width:100%;
+  max-width:650px;
+  min-height:100vh;
+  margin:auto;
+  padding-bottom:35px;
 }
-
 .topbar {
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 18px;
-  border-bottom: 1px solid #292530;
+  height:62px;
+  padding:0 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:rgba(11,11,15,.96);
 }
-
-.brand {
-  font-size: 24px;
-  font-weight: bold;
+.logo {font-size:21px;font-weight:900}
+.logo span {color:var(--purple)}
+.top-actions {display:flex;gap:10px}
+.icon-btn {
+  border:1px solid var(--border);
+  color:white;
+  background:var(--panel);
+  border-radius:12px;
+  padding:9px 12px;
 }
-
-.brand span { color: var(--purple2); }
-
-.profile { padding: 22px 16px 0; }
-
-.identity {
-  display: grid;
-  grid-template-columns: 1fr 115px;
-  gap: 14px;
-  align-items: center;
+.profile {
+  padding:23px 17px 17px;
 }
-
+.profile-head {
+  display:flex;
+  align-items:center;
+  gap:19px;
+}
 .avatar-wrap {
-  grid-column: 2;
-  width: 115px;
-  height: 115px;
-  padding: 5px;
-  border-radius: 50%;
-  background: linear-gradient(140deg,#e05cff,#7900db);
+  width:94px;
+  height:94px;
+  flex-shrink:0;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(140deg,#b18aff,#6d3de0,#272033);
 }
-
 .avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #30243a;
-  border: 3px solid #08080b;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#25232d;
+  border:3px solid var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-size:35px;
 }
-
-.identity-info {
-  grid-column: 1;
-  min-width: 0;
-}
-
+.avatar img {width:100%;height:100%;object-fit:cover}
+.profile-info {flex:1;min-width:0}
 .name-line {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  font-size: 24px;
-  font-weight: bold;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex-wrap:wrap;
 }
-
-.verified {
-  background: var(--purple);
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
-}
-
-.username {
-  direction: ltr;
-  text-align: right;
-  color: var(--muted);
-  margin-top: 7px;
-}
-
+.name-line h2 {font-size:19px;margin:0}
+.verified {color:#9d7aff;font-size:16px}
+.username {color:var(--muted);font-size:13px;margin-top:5px}
 .stats {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  text-align: center;
-  gap: 4px;
-  margin-top: 20px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:22px;
 }
-
-.stat strong {
-  display: block;
-  font-size: 21px;
-}
-
-.stat span {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-.bio {
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 22px 0 8px;
-}
-
-.location {
-  color: #e8e2ef;
-  font-size: 14px;
-}
-
+.stat {text-align:center;flex:1}
+.stat strong {display:block;font-size:18px}
+.stat span {font-size:12px;color:var(--muted)}
+.bio {margin-top:18px;line-height:1.8;font-size:14px}
+.location {color:var(--muted);font-size:13px;margin-top:5px}
 .actions {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr;
-  gap: 8px;
-  margin: 22px 0 28px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-top:17px;
 }
-
 .action {
-  height: 49px;
-  border-radius: 13px;
-  border: 1px solid white;
-  color: white;
-  background: transparent;
-  font-size: 14px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  cursor: pointer;
+  padding:11px 5px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:white;
+  background:var(--panel);
+  font-size:13px;
+  font-weight:700;
 }
-
-.primary {
-  border: 0;
-  background: linear-gradient(110deg,#d34cff,#8100e8);
+.action.primary {
+  background:var(--purple2);
+  border-color:var(--purple2);
 }
-
-.following {
-  background: #292330;
-  border-color: var(--purple);
+.action.following {background:#292434}
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:17px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+  font-weight:800;
 }
-
-.reels-tab {
-  height: 75px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border-bottom: 1px solid #292530;
-  position: relative;
-  font-weight: bold;
+.section-title span {color:var(--purple)}
+.reels {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
 }
-
-.reels-tab span:first-child {
-  color: var(--purple2);
-  font-size: 25px;
-}
-
-.reels-tab::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 130px;
-  height: 3px;
-  background: var(--purple);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 5px;
-  padding: 12px 8px;
-}
-
 .reel {
-  aspect-ratio: 3 / 4;
-  border-radius: 9px;
-  background: linear-gradient(145deg,#56445f,#26212c,#111116);
-  display: flex;
-  align-items: flex-end;
-  padding: 10px;
-  position: relative;
-  overflow: hidden;
+  position:relative;
+  aspect-ratio:3/4;
+  background:#1b1922;
+  overflow:hidden;
+  border:0;
+  padding:0;
+  color:white;
 }
-
-.reel:nth-child(2) { background: linear-gradient(145deg,#75808f,#292c38,#111116); }
-.reel:nth-child(3) { background: linear-gradient(145deg,#a18b75,#494039,#111116); }
-.reel:nth-child(4) { background: linear-gradient(145deg,#607a83,#303d46,#111116); }
-.reel:nth-child(5) { background: linear-gradient(145deg,#a18b68,#514333,#111116); }
-.reel:nth-child(6) { background: linear-gradient(145deg,#8a7777,#403438,#111116); }
-
-.play {
-  position: absolute;
-  top: 9px;
-  right: 9px;
+.reel img,.reel video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
-
+.reel-placeholder {
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  background:linear-gradient(145deg,#292039,#111117);
+  font-size:30px;
+}
+.reel-placeholder small {font-size:11px;color:#ddd}
 .views {
-  font-size: 12px;
-  text-shadow: 0 1px 4px black;
+  position:absolute;
+  bottom:8px;
+  right:8px;
+  font-size:11px;
+  background:#0009;
+  padding:4px 7px;
+  border-radius:6px;
 }
-
-@media(max-width:420px) {
-  .identity {
-    grid-template-columns: 1fr 100px;
-    gap: 10px;
-  }
-
-  .avatar-wrap {
-    width: 100px;
-    height: 100px;
-  }
-
-  .name-line { font-size: 21px; }
-  .stat strong { font-size: 19px; }
+.owner-tools {
+  padding:15px 17px;
+  display:none;
+  border-bottom:1px solid var(--border);
+}
+.owner-tools button {
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:var(--purple2);
+  color:white;
+  font-weight:800;
+  margin-bottom:9px;
+}
+.owner-tools .secondary {
+  background:var(--panel);
+  border:1px solid var(--border);
+}
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  color:var(--muted);
+  padding:55px 15px;
+  line-height:2;
+}
+.modal-bg {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#000b;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.modal {
+  width:100%;
+  max-width:430px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  max-height:90vh;
+  overflow:auto;
+}
+.modal h3 {margin:0 0 17px}
+.field {margin-bottom:13px}
+.field label {
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.field input,.field textarea {
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#0c0c12;
+  color:white;
+  padding:12px;
+  outline:none;
+}
+.field textarea {resize:vertical;min-height:80px}
+.modal-buttons {display:flex;gap:9px;margin-top:17px}
+.modal-buttons button {
+  flex:1;
+  border:0;
+  padding:12px;
+  border-radius:9px;
+  color:white;
+  background:var(--purple2);
+  font-weight:700;
+}
+.modal-buttons .cancel {background:#33333d}
+#reelViewer video {
+  width:100%;
+  max-height:65vh;
+  background:#000;
+  border-radius:10px;
+}
+.notice {
+  padding:12px 17px;
+  color:#b9a4ee;
+  font-size:11px;
+  text-align:center;
+}
+.hidden {display:none!important}
+@media(max-width:380px) {
+  .avatar-wrap {width:78px;height:78px}
+  .name-line h2 {font-size:16px}
+  .actions {gap:5px}
+  .action {font-size:11px}
 }
 </style>
 </head>
 
 <body>
-<main class="app">
+<div class="app">
 
-<header class="topbar">
-  <button class="action" onclick="history.back()">رجوع</button>
-  <div class="brand">لقطة عامة <span>▣</span></div>
-  <button class="action">•••</button>
-</header>
-
-<section class="profile">
-
-  <div class="identity">
-
-    <div class="avatar-wrap">
-      <div class="avatar">👤</div>
+  <header class="topbar">
+    <div class="logo">لقطة <span>عامة</span></div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="goHome()">⌂</button>
+      <button class="icon-btn" onclick="shareProfile()">↗</button>
     </div>
+  </header>
 
-    <div class="identity-info">
+  <main>
+    <section class="profile">
+      <div class="profile-head">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatar">👤</div>
+        </div>
 
-      <div class="name-line">
-        <span id="sellerName">اسم البائع</span>
-        <span class="verified">✓</span>
+        <div class="profile-info">
+          <div class="name-line">
+            <h2 id="sellerName">اسم البائع</h2>
+            <span class="verified">✦</span>
+          </div>
+          <div class="username" id="sellerUsername">@username</div>
+        </div>
       </div>
-
-      <div class="username" id="sellerUsername">@username</div>
 
       <div class="stats">
         <div class="stat">
-          <strong id="reelCount">6</strong>
+          <strong id="reelCount">0</strong>
           <span>ريلز</span>
         </div>
-
         <div class="stat">
-          <strong id="followers">350</strong>
-          <span>متابع</span>
+          <strong id="followersCount">350</strong>
+          <span>متابعون</span>
         </div>
-
         <div class="stat">
           <strong id="followingCount">80</strong>
           <span>يتابع</span>
         </div>
       </div>
 
+      <div class="bio" id="sellerBio">مرحباً بك في ملفي على لقطة عامة.</div>
+      <div class="location" id="sellerLocation">📍 الموقع غير محدد</div>
+
+      <div class="actions">
+        <button class="action primary" id="followBtn" onclick="toggleFollow()">متابعة</button>
+        <button class="action" onclick="contactSeller()">اتصال</button>
+        <button class="action" onclick="whatsappSeller()">واتساب</button>
+      </div>
+    </section>
+
+    <section class="owner-tools" id="ownerTools">
+      <button onclick="openEdit()">✎ تعديل الملف الشخصي</button>
+      <button class="secondary" onclick="document.getElementById('reelInput').click()">＋ إضافة ريلز</button>
+      <input class="hidden" type="file" id="avatarInput" accept="image/*">
+      <input class="hidden" type="file" id="reelInput" accept="video/*">
+      <button class="secondary" onclick="document.getElementById('avatarInput').click()">تغيير صورة الحساب</button>
+    </section>
+
+    <div class="section-title">
+      <span>▦</span>
+      مقاطع الريلز
     </div>
-  </div>
 
-  <p class="bio" id="sellerBio">
-    بيع وشراء السيارات والعقارات والأغراض المتنوعة.
-  </p>
-
-  <div class="location" id="sellerLocation">
-    📍 الرياض، السعودية
-  </div>
-
-  <div class="actions">
-
-    <button class="action primary" id="followBtn" onclick="toggleFollow()">
-      ＋ متابعة
-    </button>
-
-    <a class="action" id="callBtn" href="#">
-      اتصال ☎
-    </a>
-
-    <a class="action" id="whatsappBtn" href="#">
-      واتساب ◉
-    </a>
-
-  </div>
-
-</section>
-
-<div class="reels-tab">
-  <span>▣</span>
-  <span>الريلز</span>
+    <section class="reels" id="reelsGrid"></section>
+    <div class="notice">لقطة عامة — مساحة عرض إعلانات البائعين ومقاطعهم</div>
+  </main>
 </div>
 
-<section class="grid" id="reelsGrid">
+<!-- نافذة تعديل الملف -->
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <h3>تعديل الملف الشخصي</h3>
 
-  <article class="reel">
-    <span class="play">▶</span>
-    <span class="views">▶ 12.4 ألف</span>
-  </article>
+    <div class="field">
+      <label>الاسم</label>
+      <input id="editName" maxlength="40">
+    </div>
 
-  <article class="reel">
-    <span class="play">▶</span>
-    <span class="views">▶ 8.7 ألف</span>
-  </article>
+    <div class="field">
+      <label>اسم المستخدم</label>
+      <input id="editUsername" maxlength="30">
+    </div>
 
-  <article class="reel">
-    <span class="play">▶</span>
-    <span class="views">▶ 5.3 ألف</span>
-  </article>
+    <div class="field">
+      <label>النبذة</label>
+      <textarea id="editBio" maxlength="180"></textarea>
+    </div>
 
-  <article class="reel">
-    <span class="play">▶</span>
-    <span class="views">▶ 2.1 ألف</span>
-  </article>
+    <div class="field">
+      <label>المدينة أو الموقع</label>
+      <input id="editLocation" maxlength="60">
+    </div>
 
-  <article class="reel">
-    <span class="play">▶</span>
-    <span class="views">▶ 980</span>
-  </article>
+    <div class="field">
+      <label>رقم الاتصال</label>
+      <input id="editPhone" type="tel" maxlength="20">
+    </div>
 
-  <article class="reel">
-    <span class="play">▶</span>
-    <span class="views">▶ 740</span>
-  </article>
+    <div class="field">
+      <label>رقم واتساب مع مفتاح الدولة</label>
+      <input id="editWhatsapp" type="tel" maxlength="20" placeholder="9665xxxxxxxx">
+    </div>
 
-</section>
+    <div class="modal-buttons">
+      <button onclick="saveProfile()">حفظ</button>
+      <button class="cancel" onclick="closeEdit()">إلغاء</button>
+    </div>
+  </div>
+</div>
 
-</main>
+<!-- مشاهدة الريلز -->
+<div class="modal-bg" id="reelModal">
+  <div class="modal" id="reelViewer">
+    <h3>مشاهدة المقطع</h3>
+    <video id="viewerVideo" controls playsinline></video>
+    <div class="modal-buttons">
+      <button class="cancel" onclick="closeReel()">إغلاق</button>
+    </div>
+  </div>
+</div>
 
 <script>
-// بيانات تجريبية مؤقتة
-// سيتم ربطها بقاعدة البيانات لاحقاً
+/* تحديد وضع الصفحة:
+   بدون رابط إضافي = صفحة صاحب الحساب
+   ?seller=demo = صفحة بائع آخر
+*/
 
-const seller = {
+const params = new URLSearchParams(location.search);
+const isOwner = !params.has("seller");
+
+const defaultProfile = {
   name: "اسم البائع",
-  username: "@username",
-  bio: "بيع وشراء السيارات والعقارات والأغراض المتنوعة.",
-  location: "الرياض، السعودية",
-  phone: ""
+  username: "username",
+  bio: "مرحباً بك في ملفي على لقطة عامة. هنا تجد جميع إعلاناتي ومقاطعي.",
+  location: "الرياض",
+  phone: "",
+  whatsapp: "",
+  avatar: ""
 };
 
-document.getElementById("sellerName").textContent = seller.name;
-document.getElementById("sellerUsername").textContent = seller.username;
-document.getElementById("sellerBio").textContent = seller.bio;
-document.getElementById("sellerLocation").textContent = "📍 " + seller.location;
+let profile = defaultProfile;
+let reels = [];
+let following = false;
 
-function toggleFollow() {
-  const button = document.getElementById("followBtn");
-  const active = button.classList.toggle("following");
+if (isOwner) {
+  try {
+    profile = {
+      ...defaultProfile,
+      ...JSON.parse(localStorage.getItem("laqtaSellerProfile") || "{}")
+    };
+    reels = JSON.parse(localStorage.getItem("laqtaSellerReels") || "[]");
+  } catch(e) {}
+} else {
+  profile = {
+    name: "متجر المثال",
+    username: "example_store",
+    bio: "حساب تجريبي لعرض المنتجات والإعلانات في لقطة عامة.",
+    location: "الرياض",
+    phone: "",
+    whatsapp: "",
+    avatar: ""
+  };
 
-  button.textContent = active ? "✓ تتابع" : "＋ متابعة";
-  button.setAttribute("aria-pressed", String(active));
+  reels = [
+    {type:"sample",title:"إعلان تجريبي"},
+    {type:"sample",title:"منتج جديد"},
+    {type:"sample",title:"عرض مميز"}
+  ];
 }
 
-if (seller.phone) {
-  document.getElementById("callBtn").href = "tel:" + seller.phone;
+function renderProfile() {
+  document.getElementById("sellerName").textContent = profile.name;
+  document.getElementById("sellerUsername").textContent = "@" + profile.username.replace("@","");
+  document.getElementById("sellerBio").textContent = profile.bio;
+  document.getElementById("sellerLocation").textContent =
+    "📍 " + (profile.location || "الموقع غير محدد");
 
-  document.getElementById("whatsappBtn").href =
-    "https://wa.me/" + seller.phone.replace(/\D/g, "");
-} else {
-  ["callBtn","whatsappBtn"].forEach(id => {
-    document.getElementById(id).addEventListener("click", event => {
-      event.preventDefault();
-      alert("سيتم تفعيل التواصل بعد ربط بيانات البائع.");
-    });
+  document.getElementById("reelCount").textContent = reels.length;
+
+  const avatar = document.getElementById("avatar");
+  if (profile.avatar) {
+    avatar.innerHTML = `<img src="${profile.avatar}" alt="صورة البائع">`;
+  } else {
+    avatar.textContent = "👤";
+  }
+
+  document.getElementById("ownerTools").style.display =
+    isOwner ? "block" : "none";
+
+  document.getElementById("followBtn").style.display =
+    isOwner ? "none" : "block";
+
+  renderReels();
+}
+
+function renderReels() {
+  const grid = document.getElementById("reelsGrid");
+  grid.innerHTML = "";
+
+  if (!reels.length) {
+    grid.innerHTML = `
+      <div class="empty">
+        <div style="font-size:35px">▣</div>
+        لا توجد مقاطع ريلز حتى الآن
+      </div>`;
+    return;
+  }
+
+  reels.forEach((reel,index) => {
+    const item = document.createElement("button");
+    item.className = "reel";
+
+    if (reel.type === "video" && reel.url) {
+      const video = document.createElement("video");
+      video.src = reel.url;
+      video.muted = true;
+      video.playsInline = true;
+      item.appendChild(video);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "reel-placeholder";
+      placeholder.innerHTML = `▶<small>${reel.title || "مقطع تجريبي"}</small>`;
+      item.appendChild(placeholder);
+    }
+
+    const views = document.createElement("span");
+    views.className = "views";
+    views.textContent = "▶ " + (reel.views || 0);
+    item.appendChild(views);
+
+    item.onclick = () => openReel(index);
+    grid.appendChild(item);
   });
 }
-</script>
 
+function openEdit() {
+  document.getElementById("editName").value = profile.name;
+  document.getElementById("editUsername").value = profile.username;
+  document.getElementById("editBio").value = profile.bio;
+  document.getElementById("editLocation").value = profile.location;
+  document.getElementById("editPhone").value = profile.phone;
+  document.getElementById("editWhatsapp").value = profile.whatsapp;
+  document.getElementById("editModal").style.display = "flex";
+}
+
+function closeEdit() {
+  document.getElementById("editModal").style.display = "none";
+}
+
+function saveProfile() {
+  profile.name = document.getElementById("editName").value.trim() || "اسم البائع";
+  profile.username = document.getElementById("editUsername").value.trim().replace("@","") || "username";
+  profile.bio = document.getElementById("editBio").value.trim();
+  profile.location = document.getElementById("editLocation").value.trim();
+  profile.phone = document.getElementById("editPhone").value.trim();
+  profile.whatsapp = document.getElementById("editWhatsapp").value.trim();
+
+  localStorage.setItem("laqtaSellerProfile", JSON.stringify(profile));
+  renderProfile();
+  closeEdit();
+}
+
+document.getElementById("avatarInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("اختر صورة صحيحة.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function() {
+    profile.avatar = reader.result;
+    localStorage.setItem("laqtaSellerProfile", JSON.stringify(profile));
+    renderProfile();
+  };
+  reader.readAsDataURL(file);
+  e.target.value = "";
+});
+
+document.getElementById("reelInput").addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("video/")) {
+    alert("اختر ملف فيديو.");
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  reels.unshift({
+    type:"video",
+    title:file.name,
+    url:url,
+    views:0
+  });
+
+  renderReels();
+  document.getElementById("reelCount").textContent = reels.length;
+
+  alert("تمت إضافة المقطع للمعاينة الحالية. يلزم ربط التخزين لحفظه بشكل دائم.");
+  e.target.value = "";
+});
+
+function openReel(index) {
+  const reel = reels[index];
+
+  if (reel.type !== "video" || !reel.url) {
+    alert("هذا مقطع تجريبي، وسيتم ربط المقاطع الفعلية لاحقاً.");
+    return;
+  }
+
+  document.getElementById("viewerVideo").src = reel.url;
+  document.getElementById("reelModal").style.display = "flex";
+  document.getElementById("viewerVideo").play().catch(()=>{});
+}
+
+function closeReel() {
+  const video = document.getElementById("viewerVideo");
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  document.getElementById("reelModal").style.display = "none";
+}
+
+function toggleFollow() {
+  following = !following;
+  const btn = document.getElementById("followBtn");
+  btn.textContent = following ? "تتابعه ✓" : "متابعة";
+  btn.classList.toggle("following", following);
+}
+
+function contactSeller() {
+  if (!profile.phone) {
+    alert("رقم الاتصال غير مضاف حالياً.");
+    return;
+  }
+  location.href = "tel:" + profile.phone;
+}
+
+function whatsappSeller() {
+  if (!profile.whatsapp) {
+    alert("رقم واتساب غير مضاف حالياً.");
+    return;
+  }
+  const number = profile.whatsapp.replace(/\D/g,"");
+  window.open("https://wa.me/" + number, "_blank");
+}
+
+function shareProfile() {
+  if (navigator.share) {
+    navigator.share({
+      title: profile.name,
+      text: "شاهد ملف البائع على لقطة عامة",
+      url: location.href
+    }).catch(()=>{});
+  } else {
+    prompt("انسخ رابط الصفحة:", location.href);
+  }
+}
+
+function goHome() {
+  location.href = "index.html";
+}
+
+renderProfile();
+</script>
 </body>
 </html>
